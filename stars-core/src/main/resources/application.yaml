@@ -31,8 +31,11 @@ shiro:
       enable: ${SHIRO_SERVER_ENABLE:true}
       url: ${SHIRO_SERVER_URL:/ws/shiro}
     client:
+      # 这里的开关只表示要不要正向连接。绑定完成后字段会被改成 false，
+      # 避免 Shiro 在 Spring refresh 期间用 ShiroTaskPool 建连。真正的连接在应用就绪后建立。
       enable: ${SHIRO_CLIENT_ENABLE:false}
       url: ${SHIRO_CLIENT_URL:}
+      reconnect-interval: ${SHIRO_CLIENT_RECONNECT_INTERVAL:5}
 management:
   endpoints:
     web:

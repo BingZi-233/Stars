@@ -18,6 +18,7 @@ import org.slf4j.LoggerFactory
 import org.springframework.boot.context.event.ApplicationReadyEvent
 import org.springframework.context.event.ContextClosedEvent
 import org.springframework.context.event.EventListener as SpringEventListener
+import org.springframework.core.annotation.Order
 import org.springframework.stereotype.Component
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
@@ -77,6 +78,7 @@ class PluginManagerImpl(
      * Discovers and bootstraps all plugins after Spring finishes starting.
      * Order: discover JARs → load all → topological sort → onLoad each → optionally onEnable each.
      */
+    @Order(0)
     @SpringEventListener(ApplicationReadyEvent::class)
     fun bootstrap() = lock.withLock {
         val jars = loader.discoverJars()

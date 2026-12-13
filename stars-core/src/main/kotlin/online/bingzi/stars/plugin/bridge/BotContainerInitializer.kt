@@ -42,8 +42,8 @@ class BotContainerInitializer(
     }
 
     /**
-     * 定期轮询，将 MasterBotPlugin 注入后续动态接入的 Bot（反向 WS 模式）。
-     * 已注入的 Bot 会被跳过，无重复注入。
+     * 将 MasterBotPlugin 注入当前已连接、尚未注入的 Bot。
+     * 反向 WS 靠定时轮询；正向 WS 在会话建立后立刻调用。已注入的会跳过。
      */
     @Scheduled(fixedDelay = 5_000)
     fun ensureAttached() {
